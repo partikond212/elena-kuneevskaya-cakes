@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -44,6 +44,9 @@ const body = localFont({
     },
   ],
 });
+export const viewport: Viewport = {
+  themeColor: "#fdf8f3",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,11 +55,21 @@ export const metadata: Metadata = {
     template: "%s — Мастерская Елены",
   },
   description:
-    "Торты на заказ в станице Динской: на день рождения, свадьбу, детские и бенто. Натуральные сливки и свежие ягоды. Рейтинг 5.0 на Яндекс Картах. Заказ через WhatsApp.",
+    "Торты на заказ в станице Динской: на день рождения, детские, праздничные и бенто. Натуральные сливки, свежие ягоды. Рейтинг 5.0 на Яндекс Картах. Заказ через WhatsApp.",
+  applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "ru_RU",
     siteName: SITE_NAME,
+    title: "Торты на заказ в Динской — Мастерская Елены Кунеевской",
+    description:
+      "Торты на день рождения, детские и бенто. Натуральные сливки и свежие ягоды. Рейтинг 5.0 на Яндекс Картах.",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  verification: {
+    yandex: process.env.YANDEX_VERIFICATION,
+    google: process.env.GOOGLE_SITE_VERIFICATION,
   },
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
